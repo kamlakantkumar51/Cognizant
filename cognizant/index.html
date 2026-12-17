@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognizant Placement Drive</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span>Cognizant</span> Drive Hub
+            </div>
+            <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="nav-links">
+                <button class="communication">Round1:Communication</button>
+                <button class="aptitude">Round2:Aptitude</button>
+                <button class="coding">Round3:Java</button>
+                <button class="coding-sql">Round3:Sql</button>
+                <button class="interview">Round4:Interview</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="communication">
+            <h2>Sections covered in communication round</h2>
+            <ol>
+                <li>Pronunciation</li>
+                <li>Speaking/fluency</li>
+                <li>Grammar</li>
+                <li>Listening comprehension</li>
+            </ol>
+            <p>
+                <a href="https://drive.google.com/drive/folders/1J1evr3oy75fgR2zmEzm8-6fLbQI_YPLM?usp=sharing" target="_blank" rel="noopener noreferrer">
+                    Open Communication Round Drive Folder
+                </a>
+            </p>
+        </div>
+
+        <div class="aptitude">
+            <h2>Round 2: Aptitude</h2>
+            <p>
+                <a href="https://www.geeksforgeeks.org/aptitude/aptitude-questions-and-answers/" target="_blank" rel="noopener noreferrer">
+                    GeeksforGeeks Aptitude Questions and Answers
+                </a>
+            </p>
+        </div>
+
+        <div class="coding">
+            <header>
+                <h1>Cognizant Preparation – Java DSA Questions</h1>
+                <p>A collection of Java programming and problem-solving questions practiced for Cognizant campus placement preparation.</p>
+                <p>This repository contains solutions covering Arrays, Strings, HashMap, HashSet, Searching, Recursion, Number Manipulation, and Basic Programming.</p>
+                <h3>Each problem includes:</h3>
+                <ul>
+                    <li>Problem statement</li>
+                    <li>Java solution</li>
+                    <li>Example</li>
+                    <li>Approach</li>
+                    <li>Time and space complexity</li>
+                </ul>
+            </header>
+
+            <hr />
+
+            <nav aria-label="Java Table of Contents">
+                <h2>Table of Contents</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problem</th>
+                            <th>Topic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><a href="#problem-1">Arctic Temperature Tracker</a></td><td>Arrays</td></tr>
+                        <tr><td>2</td><td><a href="#problem-2">Count Names</a></td><td>Strings</td></tr>
+                        <tr><td>3</td><td><a href="#problem-3">Frequency Weighted ASCII Sum</a></td><td>HashMap, Strings</td></tr>
+                        <tr><td>4</td><td><a href="#problem-4">Array Sum</a></td><td>Arrays</td></tr>
+                        <tr><td>5</td><td><a href="#problem-5">Fibonacci Number</a></td><td>Recursion</td></tr>
+                        <tr><td>6</td><td><a href="#problem-6">Character Frequency</a></td><td>HashMap, Strings</td></tr>
+                        <tr><td>7</td><td><a href="#problem-7">Palindrome Number</a></td><td>Mathematics</td></tr>
+                        <tr><td>8</td><td><a href="#problem-8">Remove Duplicates from Array</a></td><td>HashSet, Arrays</td></tr>
+                        <tr><td>9</td><td><a href="#problem-9">Reverse a Number</a></td><td>Mathematics</td></tr>
+                        <tr><td>10</td><td><a href="#problem-10">Second Largest Element</a></td><td>Arrays</td></tr>
+                        <tr><td>11</td><td><a href="#problem-11">Square Root Using Binary Search</a></td><td>Binary Search</td></tr>
+                        <tr><td>12</td><td><a href="#problem-12">String Pattern Matching</a></td><td>Strings</td></tr>
+                        <tr><td>13</td><td><a href="#problem-13">Valid Password</a></td><td>Strings</td></tr>
+                    </tbody>
+                </table>
+            </nav>
+
+            <hr />
+
+            <!-- 1. Arctic Temperature Tracker -->
+            <section id="problem-1" class="problem-card">
+                <h2>1. Arctic Temperature Tracker</h2>
+                <p><strong>File:</strong> <code>ArcticTemperatureTracker.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an array of temperatures, find the length of the longest strictly decreasing contiguous sequence.</p>
+                <p>If the maximum decreasing sequence has a length less than 3, return 0.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>6
+9 7 5 6 4 2</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>3</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+public class ArcticTemperatureTracker {
+
+    static int longestDrop(int[] A, int n) {
+
+        if (n == 0) {
+            return 0;
+        }
+
+        int max = 1;
+        int curr = 1;
+
+        for (int i = 1; i &lt; n; i++) {
+
+            if (A[i] &lt; A[i - 1]) {
+                curr++;
+            } else {
+                curr = 1;
+            }
+
+            if (curr &gt; max) {
+                max = curr;
+            }
+        }
+
+        if (max &lt; 3) {
+            return 0;
+        }
+
+        return max;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int[] A = new int[n];
+
+        for (int i = 0; i &lt; n; i++) {
+            A[i] = sc.nextInt();
+        }
+
+        System.out.println(longestDrop(A, n));
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Maintain <code>curr</code> to track the current decreasing sequence.</li>
+                    <li>Maintain <code>max</code> to store the longest decreasing sequence.</li>
+                    <li>If the current element is smaller than the previous element, increment <code>curr</code>.</li>
+                    <li>Otherwise, reset <code>curr</code> to 1.</li>
+                    <li>Return 0 if the longest sequence is shorter than 3.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n)</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> Contiguous sequence / Single-pass array traversal.</p>
+            </section>
+
+            <!-- 2. Count Names -->
+            <section id="problem-2" class="problem-card">
+                <h2>2. Count Names</h2>
+                <p><strong>File:</strong> <code>CountNames.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an array of names, count names that satisfy all the following conditions:</p>
+                <ol>
+                    <li>Length must be at least 4.</li>
+                    <li>The name must start with a vowel.</li>
+                    <li>The name must end with a consonant.</li>
+                    <li>The comparison should be case-insensitive.</li>
+                </ol>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>["Aman", "Rohit", "Anita", "Esha", "Omar", "Uma"]</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>2</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+public class CountNames {
+
+    static int countNames(String[] names) {
+
+        int count = 0;
+
+        for (String name : names) {
+
+            if (name.length() &lt; 4) {
+                continue;
+            }
+
+            char first = Character.toLowerCase(name.charAt(0));
+
+            char last = Character.toLowerCase(
+                name.charAt(name.length() - 1)
+            );
+
+            boolean startsWithVowel =
+                first == 'a' || first == 'e' ||
+                first == 'i' || first == 'o' ||
+                first == 'u';
+
+            boolean endsWithVowel =
+                last == 'a' || last == 'e' ||
+                last == 'i' || last == 'o' ||
+                last == 'u';
+
+            if (startsWithVowel &amp;&amp; !endsWithVowel) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        String[] names = {
+            "Aman", "Rohit", "Anita",
+            "Esha", "Omar", "Uma"
+        };
+
+        System.out.println(countNames(names));
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Traverse every name.</li>
+                    <li>Skip names whose length is less than 4.</li>
+                    <li>Convert the first and last characters to lowercase.</li>
+                    <li>Check whether the first character is a vowel.</li>
+                    <li>Check whether the last character is not a vowel.</li>
+                    <li>Increment the count if both conditions are satisfied.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n × m), where m is the average name length.</li>
+                    <li><strong>Space:</strong> O(1) auxiliary space.</li>
+                </ul>
+                <p><strong>Pattern:</strong> String traversal / Character checking.</p>
+            </section>
+
+            <!-- 3. Frequency Weighted ASCII Sum -->
+            <section id="problem-3" class="problem-card">
+                <h2>3. Frequency Weighted ASCII Sum</h2>
+                <p><strong>File:</strong> <code>FrequencyWeightedAsciiSum.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given a string, calculate the frequency of every character and multiply its ASCII value by its frequency.</p>
+                <p>Return the sum of all these products.</p>
+
+                <h3>Formula</h3>
+                <pre><code>Answer = Σ (Frequency of character × ASCII value)</code></pre>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>aab</code></pre>
+                <p><strong>Calculation:</strong></p>
+                <pre><code>a = 97, frequency = 2
+b = 98, frequency = 1
+
+Answer = (97 × 2) + (98 × 1)
+       = 292</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>292</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+public class FrequencyWeightedAsciiSum {
+
+    static int weightedSum(String str) {
+
+        HashMap&lt;Character, Integer&gt; map = new HashMap&lt;&gt;();
+
+        for (char ch : str.toCharArray()) {
+
+            map.put(
+                ch,
+                map.getOrDefault(ch, 0) + 1
+            );
+        }
+
+        int sum = 0;
+
+        for (Map.Entry&lt;Character, Integer&gt; e : map.entrySet()) {
+
+            sum += e.getValue() * (int) e.getKey();
+        }
+
+        return sum;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(weightedSum("aab"));
+        System.out.println(weightedSum("programming"));
+        System.out.println(weightedSum("Hello"));
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Use a HashMap to store character frequencies.</li>
+                    <li>Traverse the string and update the frequency of each character.</li>
+                    <li>Traverse the HashMap entries.</li>
+                    <li>Multiply each character's ASCII value by its frequency.</li>
+                    <li>Add the products to the final sum.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n) expected.</li>
+                    <li><strong>Space:</strong> O(k), where k is the number of distinct characters.</li>
+                </ul>
+                <p><strong>Pattern:</strong> HashMap frequency counting.</p>
+            </section>
+
+            <!-- 4. Array Sum -->
+            <section id="problem-4" class="problem-card">
+                <h2>4. Array Sum</h2>
+                <p><strong>File:</strong> <code>arraysum.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an integer array, calculate the sum of all its elements.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>[1, 2, 3, 4, 5]</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>15</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>class arraysum {
+
+    public static void main(String args[]) {
+
+        int arr[] = {1, 2, 3, 4, 5};
+
+        int sum = 0;
+
+        for (int i = 0; i &lt; arr.length; i++) {
+
+            sum += arr[i];
+        }
+
+        System.out.println(sum);
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Initialize <code>sum = 0</code>.</li>
+                    <li>Traverse the array.</li>
+                    <li>Add every element to the sum.</li>
+                    <li>Print the final result.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n)</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> Basic array traversal.</p>
+            </section>
+
+            <!-- 5. Fibonacci Number -->
+            <section id="problem-5" class="problem-card">
+                <h2>5. Fibonacci Number</h2>
+                <p><strong>File:</strong> <code>fib.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an integer n, find the nth Fibonacci number using recursion.</p>
+                <p>The Fibonacci sequence is:</p>
+                <pre><code>0, 1, 1, 2, 3, 5, 8, 13, 21...</code></pre>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>6</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>8</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+public class fib {
+
+    static int fibonacci(int n) {
+
+        if (n &lt;= 1) {
+            return n;
+        }
+
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+
+        int n = scanner.nextInt();
+
+        System.out.println(
+            "Fibonacci of " + n + " is: " + fibonacci(n)
+        );
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Base case: If n is 0 or 1, return n.</li>
+                    <li>Otherwise, calculate the sum of the previous two Fibonacci numbers.</li>
+                    <li>Recursively call <code>fibonacci(n-1)</code> and <code>fibonacci(n-2)</code>.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(2^n) upper-bound style estimate.</li>
+                    <li><strong>Space:</strong> O(n) recursion stack.</li>
+                </ul>
+                <p><strong>Pattern:</strong> Recursion / Multiple recursive calls.</p>
+                <p><strong>Important:</strong> This is the basic recursive approach. Dynamic Programming or iteration can optimize the repeated calculations.</p>
+            </section>
+
+            <!-- 6. Character Frequency -->
+            <section id="problem-6" class="problem-card">
+                <h2>6. Character Frequency</h2>
+                <p><strong>File:</strong> <code>frequency.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given a string, find the frequency of every character.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>programming</code></pre>
+                <p><strong>Output (order may vary):</strong></p>
+                <pre><code>p :1
+r :2
+o :1
+g :2
+a :1
+m :2
+i :1
+n :1</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+class main {
+
+    public static void main(String args[]) {
+
+        String str = "programming";
+
+        HashMap&lt;Character, Integer&gt; map =
+            new HashMap&lt;&gt;();
+
+        for (char ch : str.toCharArray()) {
+
+            map.put(
+                ch,
+                map.getOrDefault(ch, 0) + 1
+            );
+        }
+
+        for (Map.Entry&lt;Character, Integer&gt; entry :
+             map.entrySet()) {
+
+            System.out.println(
+                entry.getKey() + " :" + entry.getValue()
+            );
+        }
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Convert the string into a character array.</li>
+                    <li>Use a HashMap with character as the key and frequency as the value.</li>
+                    <li>Use <code>getOrDefault()</code> to retrieve the existing count or 0.</li>
+                    <li>Increase the frequency for every character.</li>
+                    <li>Print all entries.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n) expected.</li>
+                    <li><strong>Space:</strong> O(k), where k is the number of distinct characters.</li>
+                </ul>
+                <p><strong>Pattern:</strong> HashMap / Frequency counting.</p>
+            </section>
+
+            <!-- 7. Palindrome Number -->
+            <section id="problem-7" class="problem-card">
+                <h2>7. Palindrome Number</h2>
+                <p><strong>File:</strong> <code>palindrome.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an integer, check whether it is a palindrome.</p>
+                <p>A palindrome number remains the same when its digits are reversed.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>121</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>121 is a palindrome number.</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>class Palindrome {
+
+    public static void main(String[] args) {
+
+        int num = 121;
+
+        int originalNum = num;
+
+        int reversedNum = 0;
+
+        while (num != 0) {
+
+            int digit = num % 10;
+
+            reversedNum = reversedNum * 10 + digit;
+
+            num /= 10;
+        }
+
+        if (originalNum == reversedNum) {
+
+            System.out.println(
+                originalNum + " is a palindrome number."
+            );
+
+        } else {
+
+            System.out.println(
+                originalNum + " is not a palindrome number."
+            );
+        }
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Store the original number.</li>
+                    <li>Extract the last digit using <code>% 10</code>.</li>
+                    <li>Build the reversed number.</li>
+                    <li>Remove the last digit using <code>/ 10</code>.</li>
+                    <li>Compare the reversed number with the original number.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(d), where d is the number of digits.</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> Digit manipulation / Number reversal.</p>
+            </section>
+
+            <!-- 8. Remove Duplicates from Array -->
+            <section id="problem-8" class="problem-card">
+                <h2>8. Remove Duplicates from Array</h2>
+                <p><strong>File:</strong> <code>removeduplicates.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an integer array, remove duplicate elements and print only the unique elements.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>[4, 2, 4, 5, 2, 9]</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>[2, 4, 5, 9]</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+class removeduplicates {
+
+    public static void main(String args[]) {
+
+        int arr[] = {4, 2, 4, 5, 2, 9};
+
+        Set&lt;Integer&gt; set = new HashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; arr.length; i++) {
+
+            set.add(arr[i]);
+        }
+
+        System.out.println(set);
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Create a HashSet.</li>
+                    <li>Traverse the array.</li>
+                    <li>Add each array element to the set.</li>
+                    <li>HashSet automatically ignores duplicate values.</li>
+                    <li>Print the set.</li>
+                </ul>
+
+                <p><strong>Important correction:</strong> The original repository code used <code>set.add(i);</code>, which inserts indices instead of elements. The correct statement is <code>set.add(arr[i]);</code>.</p>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n) expected.</li>
+                    <li><strong>Space:</strong> O(n)</li>
+                </ul>
+                <p><strong>Pattern:</strong> HashSet / Duplicate removal.</p>
+                <p><strong>Note:</strong> HashSet does not guarantee insertion order. Use LinkedHashSet if insertion order needs to be maintained.</p>
+            </section>
+
+            <!-- 9. Reverse a Number -->
+            <section id="problem-9" class="problem-card">
+                <h2>9. Reverse a Number</h2>
+                <p><strong>File:</strong> <code>reverseno.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an integer, reverse its digits and print the reversed number.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>1235</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>5321</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>class reverseno {
+
+    public static void main(String args[]) {
+
+        int num = 1235;
+
+        int reversed = 0;
+
+        while (num != 0) {
+
+            int digit = num % 10;
+
+            reversed = reversed * 10 + digit;
+
+            num /= 10;
+        }
+
+        System.out.println(reversed);
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Extract the last digit using <code>% 10</code>.</li>
+                    <li>Multiply the current reversed number by 10.</li>
+                    <li>Add the extracted digit.</li>
+                    <li>Remove the last digit using <code>/ 10</code>.</li>
+                    <li>Continue until the number becomes 0.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(d), where d is the number of digits.</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> Mathematical operations / Digit extraction.</p>
+            </section>
+
+            <!-- 10. Second Largest Element -->
+            <section id="problem-10" class="problem-card">
+                <h2>10. Second Largest Element</h2>
+                <p><strong>File:</strong> <code>seclargest.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given an integer array, find the second-largest distinct element.</p>
+
+                <h3>Example</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>[1, 2, 3, 4, 5]</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>4</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>class seclargest {
+
+    public static void main(String args[]) {
+
+        int arr[] = {1, 2, 3, 4, 5};
+
+        int largest = arr[0];
+
+        int secondlargest = Integer.MIN_VALUE;
+
+        for (int i = 0; i &lt; arr.length; i++) {
+
+            if (arr[i] &gt; largest) {
+
+                secondlargest = largest;
+
+                largest = arr[i];
+
+            } else if (
+                arr[i] &gt; secondlargest &amp;&amp;
+                arr[i] != largest
+            ) {
+
+                secondlargest = arr[i];
+            }
+        }
+
+        System.out.println(
+            "Second largest element is: " + secondlargest
+        );
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Maintain two variables: <code>largest</code> and <code>secondlargest</code>.</li>
+                    <li>If the current element is greater than the largest:
+                        <ul>
+                            <li>Update second largest with the previous largest.</li>
+                            <li>Update largest with the current element.</li>
+                        </ul>
+                    </li>
+                    <li>Otherwise, check whether the current element is greater than second largest and different from largest.</li>
+                    <li>Update second largest accordingly.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n)</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> Two-variable tracking / Single-pass array traversal.</p>
+                <p><strong>Important edge case:</strong> The code assumes that the array contains at least two distinct values. A production-ready version should handle empty arrays and arrays without a second distinct maximum.</p>
+            </section>
+
+            <!-- 11. Square Root Using Binary Search -->
+            <section id="problem-11" class="problem-card">
+                <h2>11. Square Root Using Binary Search</h2>
+                <p><strong>File:</strong> <code>squareroot.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given a non-negative integer n, find its integer square root.</p>
+                <p>Return the floor value of the square root.</p>
+
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>49</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>7</code></pre>
+
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>27</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>5</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>class squareroot {
+
+    public static void main(String args[]) {
+
+        int n = 49;
+
+        int ans = 0;
+
+        int start = 0;
+
+        int end = n;
+
+        while (start &lt;= end) {
+
+            int mid = (start + end) / 2;
+
+            if (mid * mid == n) {
+
+                ans = mid;
+
+                break;
+            }
+
+            if (mid * mid &lt; n) {
+
+                ans = mid;
+
+                start = mid + 1;
+
+            } else {
+
+                end = mid - 1;
+            }
+        }
+
+        System.out.println(ans);
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Apply binary search in the range 0 to n.</li>
+                    <li>Calculate the middle element.</li>
+                    <li>If <code>mid * mid == n</code>, return mid.</li>
+                    <li>If <code>mid * mid &lt; n</code>, store mid as a possible answer and search the right half.</li>
+                    <li>Otherwise, search the left half.</li>
+                    <li>The final answer is the floor square root.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(log n)</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> Binary Search on Answer.</p>
+                <p><strong>Important:</strong> For large integer inputs, use <code>long</code> for the multiplication <code>mid * mid</code> to avoid integer overflow.</p>
+            </section>
+
+            <!-- 12. String Pattern Matching -->
+            <section id="problem-12" class="problem-card">
+                <h2>12. String Pattern Matching</h2>
+                <p><strong>File:</strong> <code>stringmatching.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given a text string and a pattern string, count the number of times the pattern occurs in the text.</p>
+                <p>Overlapping occurrences must also be counted.</p>
+
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>text = "aaaa"
+pattern = "aa"</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>3</code></pre>
+                <p><strong>Explanation:</strong></p>
+                <pre><code>aaaa
+^^
+ ^^
+  ^^</code></pre>
+                <p>The pattern occurs at indices 0, 1, and 2.</p>
+
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong></p>
+                <pre><code>text = "ababcabc"
+pattern = "abc"</code></pre>
+                <p><strong>Output:</strong></p>
+                <pre><code>2</code></pre>
+
+                <h3>Java Solution</h3>
+                <pre><code>import java.util.*;
+
+public class stringmatching {
+
+    static int count(String text, String pattern) {
+
+        int count = 0;
+
+        for (
+            int i = 0;
+            i &lt;= text.length() - pattern.length();
+            i++
+        ) {
+
+            if (
+                text.substring(
+                    i,
+                    i + pattern.length()
+                ).equals(pattern)
+            ) {
+
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(count("aaaa", "aa"));
+
+        System.out.println(count("ababcabc", "abc"));
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>Traverse the text from index 0.</li>
+                    <li>Extract a substring having the same length as the pattern.</li>
+                    <li>Compare it with the given pattern.</li>
+                    <li>If both match, increment the count.</li>
+                    <li>Move one position forward so overlapping occurrences are also counted.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n × m) with substring comparison.</li>
+                    <li><strong>Auxiliary space:</strong> O(m) for the temporary substring.</li>
+                </ul>
+                <p>Where n = length of text, m = length of pattern.</p>
+                <p><strong>Pattern:</strong> String matching / Sliding comparison.</p>
+                <p><strong>Note:</strong> The source file also contains a commented-out example of word-frequency matching. The active implementation is substring pattern matching.</p>
+            </section>
+
+            <!-- 13. Valid Password -->
+            <section id="problem-13" class="problem-card">
+                <h2>13. Valid Password</h2>
+                <p><strong>File:</strong> <code>validpassword.java</code></p>
+
+                <h3>Problem Statement</h3>
+                <p>Given a password string, check whether it satisfies all the following conditions:</p>
+                <ol>
+                    <li>Password length must be at least 4.</li>
+                    <li>It must contain at least one digit.</li>
+                    <li>It must contain at least one uppercase letter.</li>
+                    <li>It must not contain spaces or <code>/</code>.</li>
+                    <li>Its first character must not be a digit.</li>
+                </ol>
+                <p>Return 1 if the password is valid; otherwise, return 0.</p>
+
+                <h3>Example</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Password</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>aA1_67</code></td><td>1</td></tr>
+                        <tr><td><code>a987abC012</code></td><td>1</td></tr>
+                        <tr><td><code>1aA_</code></td><td>0</td></tr>
+                        <tr><td><code>ab12</code></td><td>0</td></tr>
+                        <tr><td><code>aA1 </code></td><td>0</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Java Solution</h3>
+                <pre><code>public class validpassword {
+
+    static int checkPassword(String str) {
+
+        if (str.length() &lt; 4) {
+            return 0;
+        }
+
+        if (
+            str.charAt(0) &gt;= '0' &amp;&amp;
+            str.charAt(0) &lt;= '9'
+        ) {
+            return 0;
+        }
+
+        boolean hasDigit = false;
+
+        boolean hasCapital = false;
+
+        for (int i = 0; i &lt; str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (ch == ' ' || ch == '/') {
+                return 0;
+            }
+
+            if (ch &gt;= '0' &amp;&amp; ch &lt;= '9') {
+                hasDigit = true;
+            }
+
+            if (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z') {
+                hasCapital = true;
+            }
+        }
+
+        if (hasDigit &amp;&amp; hasCapital) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(checkPassword("aA1_67"));
+
+        System.out.println(checkPassword("a987abC012"));
+
+        System.out.println(checkPassword("1aA_"));
+
+        System.out.println(checkPassword("ab12"));
+
+        System.out.println(checkPassword("aA1 "));
+    }
+}</code></pre>
+
+                <h3>Approach</h3>
+                <ul>
+                    <li>First check the minimum length.</li>
+                    <li>Check whether the first character is a digit.</li>
+                    <li>Maintain two boolean variables: <code>hasDigit</code> and <code>hasCapital</code>.</li>
+                    <li>Traverse the password.</li>
+                    <li>Reject the password if it contains a space or slash.</li>
+                    <li>Update the boolean flags when a digit or uppercase character is found.</li>
+                    <li>Return 1 only when both flags are true.</li>
+                </ul>
+
+                <h3>Complexity</h3>
+                <ul>
+                    <li><strong>Time:</strong> O(n)</li>
+                    <li><strong>Space:</strong> O(1)</li>
+                </ul>
+                <p><strong>Pattern:</strong> String validation / Character checking.</p>
+            </section>
+
+            <hr />
+
+            <section>
+                <h2>Important Java Concepts Covered</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Questions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Array Traversal</td><td>1, 4, 8, 10</td></tr>
+                        <tr><td>String Traversal</td><td>2, 3, 6, 12, 13</td></tr>
+                        <tr><td>HashMap</td><td>3, 6</td></tr>
+                        <tr><td>HashSet</td><td>8</td></tr>
+                        <tr><td>Recursion</td><td>5</td></tr>
+                        <tr><td>Number Manipulation</td><td>7, 9</td></tr>
+                        <tr><td>Binary Search</td><td>11</td></tr>
+                        <tr><td>Two-variable Tracking</td><td>10</td></tr>
+                        <tr><td>Character Validation</td><td>2, 13</td></tr>
+                        <tr><td>Substring Matching</td><td>12</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <hr />
+
+            <section>
+                <h2>Recommended Revision Order</h2>
+                <ol>
+                    <li>Array Sum</li>
+                    <li>Second Largest Element</li>
+                    <li>Remove Duplicates from Array</li>
+                    <li>Character Frequency</li>
+                    <li>Frequency Weighted ASCII Sum</li>
+                    <li>Count Names</li>
+                    <li>Valid Password</li>
+                    <li>Reverse a Number</li>
+                    <li>Palindrome Number</li>
+                    <li>Fibonacci Number</li>
+                    <li>Square Root Using Binary Search</li>
+                    <li>String Pattern Matching</li>
+                    <li>Arctic Temperature Tracker</li>
+                </ol>
+            </section>
+
+            <hr />
+
+            <section>
+                <h2>How to Run Java Programs</h2>
+                <p><strong>Compile:</strong></p>
+                <pre><code>javac FileName.java</code></pre>
+                <p><strong>Run:</strong></p>
+                <pre><code>java ClassName</code></pre>
+                <p><strong>Example:</strong></p>
+                <pre><code>javac seclargest.java
+java seclargest</code></pre>
+                <p><strong>Note:</strong> Java is case-sensitive. Use the correct class name while running a program.</p>
+            </section>
+
+            <hr />
+
+            <section>
+                <h2>Repository Structure</h2>
+                <pre><code>Cognizant-prep/
+│
+└── Cognizant-drive/
+    │
+    ├── ArcticTemperatureTracker.java
+    ├── CountNames.java
+    ├── FrequencyWeightedAsciiSum.java
+    ├── arraysum.java
+    ├── fib.java
+    ├── frequency.java
+    ├── palindrome.java
+    ├── removeduplicates.java
+    ├── reverseno.java
+    ├── seclargest.java
+    ├── squareroot.java
+    ├── stringmatching.java
+    ├── validpassword.java
+    └── cognizant.md</code></pre>
+            </section>
+
+            <hr />
+
+            <section>
+                <h2>Preparation Note</h2>
+                <p>These are personal practice solutions collected for Cognizant campus placement preparation. They are not claimed to be an official or exhaustive Cognizant previous-year question paper.</p>
+                <p>The purpose of this repository is to revise common coding patterns, improve Java problem-solving skills, and build confidence for technical assessments.</p>
+                <p><strong>Keep Practicing. Keep Improving.</strong> 🚀</p>
+            </section>
+        </div>
+
+        <div class="coding-sql">
+            <header>
+                <h1>Cognizant Campus Drive – SQL PYQ</h1>
+                <p>Theory + Queries + Coding Problems</p>
+                <p>Source topics: candidate-reported questions (Glassdoor, Scribd, Naukri Code360). Answers are written for practice; verify syntax for your DB (MySQL/Oracle/SQL Server).</p>
+            </header>
+
+            <section>
+                <h2>Sample Tables</h2>
+                <ul>
+                    <li><code>employees(emp_id, name, salary, dept_id, join_date, manager_id, gender)</code></li>
+                    <li><code>departments(dept_id, dept_name)</code></li>
+                    <li><code>orders(order_id, customer_id, order_date, amount)</code></li>
+                    <li><code>customers(customer_id, cust_name, city)</code></li>
+                    <li><code>students(student_id, name, marks)</code></li>
+                </ul>
+            </section>
+
+            <hr />
+
+            <!-- SECTION A: THEORY -->
+            <section>
+                <h2>Section A: Theory</h2>
+
+                <h3>Q1. Types of SQL commands?</h3>
+                <ul>
+                    <li><strong>DDL:</strong> CREATE, ALTER, DROP, TRUNCATE</li>
+                    <li><strong>DML:</strong> INSERT, UPDATE, DELETE</li>
+                    <li><strong>DQL:</strong> SELECT</li>
+                    <li><strong>DCL:</strong> GRANT, REVOKE</li>
+                    <li><strong>TCL:</strong> COMMIT, ROLLBACK, SAVEPOINT</li>
+                </ul>
+
+                <h3>Q2. DELETE vs TRUNCATE vs DROP?</h3>
+                <ul>
+                    <li><strong>DELETE:</strong> removes selected rows, supports WHERE, can be rolled back.</li>
+                    <li><strong>TRUNCATE:</strong> removes all rows, faster, usually can't be rolled back.</li>
+                    <li><strong>DROP:</strong> removes the entire table including structure.</li>
+                </ul>
+
+                <h3>Q3. Primary key vs Unique key vs Foreign key?</h3>
+                <ul>
+                    <li><strong>Primary:</strong> unique + not null, one per table.</li>
+                    <li><strong>Unique:</strong> unique, allows a NULL, many per table.</li>
+                    <li><strong>Foreign:</strong> refers to another table's primary key.</li>
+                </ul>
+
+                <h3>Q4. WHERE vs HAVING?</h3>
+                <p>WHERE filters rows before grouping. HAVING filters groups after GROUP BY.</p>
+
+                <h3>Q5. Types of joins?</h3>
+                <p>INNER, LEFT, RIGHT, FULL, CROSS, SELF.</p>
+
+                <h3>Q6. Normalization?</h3>
+                <p>1NF: atomic values. 2NF: no partial dependency. 3NF: no transitive dependency. BCNF: every determinant is a candidate key.</p>
+
+                <h3>Q7. Star vs Snowflake schema?</h3>
+                <p>Star: fact table + denormalized dimensions, faster queries. Snowflake: normalized dimensions, less space, more joins.</p>
+
+                <h3>Q8. Index and View?</h3>
+                <p>Index speeds up lookups but slows writes. View is a stored query acting as a virtual table.</p>
+
+                <h3>Q9. UNION vs UNION ALL?</h3>
+                <p>UNION removes duplicates. UNION ALL keeps them and is faster.</p>
+
+                <h3>Q10. RANK vs DENSE_RANK vs ROW_NUMBER?</h3>
+                <ul>
+                    <li><strong>ROW_NUMBER:</strong> unique sequence, no ties.</li>
+                    <li><strong>RANK:</strong> ties get the same rank, then gaps (1,1,3).</li>
+                    <li><strong>DENSE_RANK:</strong> ties get the same rank, no gaps (1,1,2).</li>
+                </ul>
+            </section>
+
+            <hr />
+
+            <!-- SECTION B: BASIC QUERIES -->
+            <section>
+                <h2>Section B: Basic Queries</h2>
+
+                <h3>Q11. Maximum salary.</h3>
+                <pre><code>SELECT MAX(salary) FROM employees;</code></pre>
+
+                <h3>Q12. 2nd highest salary (most reported).</h3>
+                <pre><code>-- Method 1
+SELECT MAX(salary) FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);
+
+-- Method 2
+SELECT salary FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) rnk
+  FROM employees
+) t WHERE rnk = 2;
+
+-- Method 3 (MySQL/PostgreSQL)
+SELECT DISTINCT salary FROM employees
+ORDER BY salary DESC LIMIT 1 OFFSET 1;</code></pre>
+
+                <h3>Q13. Nth highest salary.</h3>
+                <pre><code>SELECT salary FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) rnk
+  FROM employees
+) t WHERE rnk = N;</code></pre>
+
+                <h3>Q14. Employees who joined after 1 Jan 2023.</h3>
+                <pre><code>SELECT * FROM employees WHERE join_date &gt; '2023-01-01';</code></pre>
+
+                <h3>Q15. Count employees in each department.</h3>
+                <pre><code>SELECT dept_id, COUNT(*) AS total FROM employees GROUP BY dept_id;</code></pre>
+
+                <h3>Q16. Count employees with salary above 50000.</h3>
+                <pre><code>SELECT COUNT(*) FROM employees WHERE salary &gt; 50000;</code></pre>
+
+                <h3>Q17. Departments with more than 5 employees.</h3>
+                <pre><code>SELECT dept_id, COUNT(*) FROM employees
+GROUP BY dept_id HAVING COUNT(*) &gt; 5;</code></pre>
+
+                <h3>Q18. Employee name with department name.</h3>
+                <pre><code>SELECT e.name, d.dept_name
+FROM employees e INNER JOIN departments d ON e.dept_id = d.dept_id;</code></pre>
+
+                <h3>Q19. Departments with no employees.</h3>
+                <pre><code>SELECT d.dept_name FROM departments d
+LEFT JOIN employees e ON d.dept_id = e.dept_id
+WHERE e.emp_id IS NULL;</code></pre>
+
+                <h3>Q20. Find duplicate names.</h3>
+                <pre><code>SELECT name, COUNT(*) FROM employees
+GROUP BY name HAVING COUNT(*) &gt; 1;</code></pre>
+
+                <h3>Q21. Names starting with 'A'.</h3>
+                <pre><code>SELECT * FROM employees WHERE name LIKE 'A%';</code></pre>
+            </section>
+
+            <hr />
+
+            <!-- SECTION C: SQL CODING PROBLEMS -->
+            <section>
+                <h2>Section C: SQL Coding Problems</h2>
+
+                <h3>P1. Create the table, insert data, and display it.</h3>
+                <pre><code>CREATE TABLE employees (
+  emp_id INT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  salary DECIMAL(10,2),
+  dept_id INT,
+  join_date DATE,
+  manager_id INT,
+  gender CHAR(1)
+);
+INSERT INTO employees VALUES
+(1,'Aman',55000,10,'2022-03-15',NULL,'M'),
+(2,'Rahul',28000,20,'2023-06-01',1,'M'),
+(3,'Priya',72000,10,'2021-01-20',1,'F'),
+(4,'Neha',30000,20,'2023-09-10',3,'F');
+SELECT * FROM employees;</code></pre>
+
+                <h3>P2. Employees earning more than their department's average salary.</h3>
+                <pre><code>SELECT e.name, e.salary, e.dept_id
+FROM employees e
+WHERE e.salary &gt; (SELECT AVG(salary) FROM employees
+                  WHERE dept_id = e.dept_id);</code></pre>
+
+                <h3>P3. Second highest salary in each department.</h3>
+                <pre><code>SELECT dept_id, salary FROM (
+  SELECT dept_id, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) rnk
+  FROM employees
+) t WHERE rnk = 2;</code></pre>
+
+                <h3>P4. Employees who earn more than their manager.</h3>
+                <pre><code>SELECT e.name AS employee, e.salary, m.name AS manager, m.salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.emp_id
+WHERE e.salary &gt; m.salary;</code></pre>
+
+                <h3>P5. Department with the highest total salary.</h3>
+                <pre><code>SELECT dept_id, SUM(salary) AS total_salary
+FROM employees
+GROUP BY dept_id
+ORDER BY total_salary DESC
+LIMIT 1;   -- Oracle: FETCH FIRST 1 ROW ONLY</code></pre>
+
+                <h3>P6. Customers who have never placed an order.</h3>
+                <pre><code>SELECT c.cust_name FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;</code></pre>
+
+                <h3>P7. Month-wise total sales for the year 2024.</h3>
+                <pre><code>SELECT MONTH(order_date) AS month, SUM(amount) AS total_sales
+FROM orders
+WHERE YEAR(order_date) = 2024
+GROUP BY MONTH(order_date)
+ORDER BY month;
+-- Oracle: EXTRACT(MONTH FROM order_date)</code></pre>
+
+                <h3>P8. Delete duplicate rows using ROW_NUMBER (keep the first).</h3>
+                <pre><code>DELETE FROM employees WHERE emp_id IN (
+  SELECT emp_id FROM (
+    SELECT emp_id,
+           ROW_NUMBER() OVER (PARTITION BY name ORDER BY emp_id) rn
+    FROM employees
+  ) t WHERE rn &gt; 1
+);</code></pre>
+
+                <h3>P9. Swap gender values ('M' &lt;-&gt; 'F') with a single UPDATE.</h3>
+                <pre><code>UPDATE employees
+SET gender = CASE WHEN gender = 'M' THEN 'F'
+                  WHEN gender = 'F' THEN 'M' END;</code></pre>
+
+                <h3>P10. Running (cumulative) total of salary ordered by join date.</h3>
+                <pre><code>SELECT name, join_date, salary,
+       SUM(salary) OVER (ORDER BY join_date) AS running_total
+FROM employees;</code></pre>
+
+                <h3>P11. Rank students by marks (ties get the same rank, no gaps).</h3>
+                <pre><code>SELECT name, marks,
+       DENSE_RANK() OVER (ORDER BY marks DESC) AS rank_no
+FROM students;</code></pre>
+
+                <h3>P12. Year-wise count of employees joined.</h3>
+                <pre><code>SELECT YEAR(join_date) AS yr, COUNT(*) AS joined
+FROM employees
+GROUP BY YEAR(join_date)
+ORDER BY yr;</code></pre>
+
+                <h3>P13. Employees who joined in the last 6 months.</h3>
+                <pre><code>SELECT * FROM employees
+WHERE join_date &gt;= DATE_SUB(CURDATE(), INTERVAL 6 MONTH);
+-- Oracle: join_date &gt;= ADD_MONTHS(SYSDATE, -6)
+-- SQL Server: join_date &gt;= DATEADD(MONTH, -6, GETDATE())</code></pre>
+
+                <h3>P14. Salary category using CASE.</h3>
+                <pre><code>SELECT name, salary,
+  CASE WHEN salary &gt;= 60000 THEN 'High'
+       WHEN salary &gt;= 35000 THEN 'Medium'
+       ELSE 'Low' END AS category
+FROM employees;</code></pre>
+
+                <h3>P15. Count of employees in each salary band (pivot style).</h3>
+                <pre><code>SELECT
+  SUM(CASE WHEN salary &lt; 30000 THEN 1 ELSE 0 END) AS below_30k,
+  SUM(CASE WHEN salary BETWEEN 30000 AND 60000 THEN 1 ELSE 0 END) AS mid_band,
+  SUM(CASE WHEN salary &gt; 60000 THEN 1 ELSE 0 END) AS above_60k
+FROM employees;</code></pre>
+
+                <h3>P16. City names starting AND ending with a vowel (HackerRank classic).</h3>
+                <pre><code>SELECT DISTINCT city FROM customers
+WHERE LOWER(LEFT(city,1)) IN ('a','e','i','o','u')
+  AND LOWER(RIGHT(city,1)) IN ('a','e','i','o','u');
+-- Oracle: SUBSTR(city,1,1) and SUBSTR(city,-1,1)</code></pre>
+
+                <h3>P17. Customers with total order amount above 10000, highest first.</h3>
+                <pre><code>SELECT c.cust_name, SUM(o.amount) AS total
+FROM customers c JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.cust_name
+HAVING SUM(o.amount) &gt; 10000
+ORDER BY total DESC;</code></pre>
+
+                <h3>P18. Find missing employee IDs in a sequence.</h3>
+                <pre><code>SELECT e1.emp_id + 1 AS missing_id
+FROM employees e1
+WHERE NOT EXISTS (SELECT 1 FROM employees e2
+                  WHERE e2.emp_id = e1.emp_id + 1)
+  AND e1.emp_id &lt; (SELECT MAX(emp_id) FROM employees);</code></pre>
+
+                <h3>P19. Top 2 highest-paid employees in each department.</h3>
+                <pre><code>SELECT * FROM (
+  SELECT name, dept_id, salary,
+         ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) rn
+  FROM employees
+) t WHERE rn &lt;= 2;</code></pre>
+
+                <h3>P20. Create a view showing the employee name and department name.</h3>
+                <pre><code>CREATE VIEW emp_dept_view AS
+SELECT e.name, d.dept_name
+FROM employees e JOIN departments d ON e.dept_id = d.dept_id;</code></pre>
+            </section>
+
+            <hr />
+
+            <!-- SECTION D: PL/SQL -->
+            <section>
+                <h2>Section D: PL/SQL (for Oracle / PL-SQL roles)</h2>
+
+                <h3>Q22. Procedure vs Function?</h3>
+                <p>Function must return a value and can be used in SELECT. Procedure may return values via OUT parameters and is called as a statement.</p>
+
+                <h3>Q23. What is a cursor?</h3>
+                <p>Pointer to a query's result set. Implicit: auto-created for DML. Explicit: declared by the programmer to process rows one by one.</p>
+
+                <h3>Q24. What is a trigger?</h3>
+                <p>Code that runs automatically on INSERT/UPDATE/DELETE, e.g. audit logging.</p>
+
+                <h3>P21. Procedure to raise salary of a department by 10%.</h3>
+                <pre><code>CREATE OR REPLACE PROCEDURE raise_salary(p_dept IN NUMBER) AS
+BEGIN
+  UPDATE employees SET salary = salary * 1.10 WHERE dept_id = p_dept;
+  COMMIT;
+END;
+/</code></pre>
+
+                <h3>P22. Function that returns the total salary of a department.</h3>
+                <pre><code>CREATE OR REPLACE FUNCTION dept_total(p_dept IN NUMBER) RETURN NUMBER AS
+  v_total NUMBER;
+BEGIN
+  SELECT SUM(salary) INTO v_total FROM employees WHERE dept_id = p_dept;
+  RETURN v_total;
+END;
+/</code></pre>
+            </section>
+
+            <hr />
+
+            <!-- TIPS -->
+            <section>
+                <h2>Tips</h2>
+                <ul>
+                    <li>Practise first: 2nd/Nth highest salary, joins, GROUP BY + HAVING, duplicates, window functions.</li>
+                    <li>Be ready to give more than one method for a query.</li>
+                    <li>Date functions differ per DB (MySQL / Oracle / SQL Server), so state which one you use.</li>
+                    <li>GenC interviews often mix SQL with Java basics, OOPs and string reversal.</li>
+                    <li>Practise coding problems on HackerRank SQL, LeetCode Database and SQLZoo.</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="interview">
+            <header>
+                <h1>Technical Interview Q&amp;A – Kamlakant Kumar (Full Stack / SDE Fresher)</h1>
+                <p>Built from your resume. Answers are written as model answers. For project and experience questions, replace the bracketed parts with what you actually built. Only claim what you can defend, because interviewers go deep on resume items.</p>
+            </header>
+
+            <hr />
+
+            <!-- SECTION 1: INTRODUCTION AND HR-TECHNICAL -->
+            <section>
+                <h2>Section 1: Introduction and HR-Technical</h2>
+
+                <h3>Q1. Tell me about yourself.</h3>
+                <blockquote>
+                    "I'm Kamlakant, a final-year B.Tech CSE student at Parul University, Vadodara. I'm a full stack developer working mainly with the MERN stack and Prisma, and I'm strong in Java, DSA and OOP. I've built a portfolio site and an AI college helpdesk chatbot with JWT auth and an admin dashboard, and I recently did an AI Web Development internship at InAmigos Foundation. I practise daily on LeetCode in Java and I'm looking for an SDE role where I can build reliable, well-tested software."
+                </blockquote>
+
+                <h3>Q2. Which project are you most proud of and why?</h3>
+                <blockquote>
+                    "The College Helpdesk Chatbot. It was full stack: React chat UI, Express/Node REST APIs, MongoDB for tickets, NLP intent recognition, and JWT role-based access with an admin dashboard. It solved a real problem, answering repetitive student queries about admissions, fees and exams, and it taught me end-to-end design."
+                </blockquote>
+
+                <h3>Q3. Why should we hire you?</h3>
+                <blockquote>
+                    "I have solid CS fundamentals plus hands-on full stack experience. I've shipped projects end to end, I write validated, secure APIs, and I keep improving through daily problem solving. I learn fast and I'm comfortable owning a feature from database to UI."
+                </blockquote>
+
+                <h3>Q4. What are your strengths and weaknesses?</h3>
+                <p><strong>Strength:</strong> consistent problem-solving and the ability to pick up new tools quickly.</p>
+                <p><strong>Weakness:</strong> "My backend experience is mostly MERN/Prisma and my MySQL is basic, so I'm actively practising advanced SQL, indexing and query optimization."</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 2: JAVA AND OOP -->
+            <section>
+                <h2>Section 2: Java and OOP</h2>
+
+                <h3>Q5. What are the four pillars of OOP? Explain with examples.</h3>
+                <ul>
+                    <li><strong>Encapsulation:</strong> bundling data and methods and hiding data with private fields and getters/setters.</li>
+                    <li><strong>Inheritance:</strong> a child class reuses the parent's behaviour (<code>class Dog extends Animal</code>).</li>
+                    <li><strong>Polymorphism:</strong> one interface, many forms. Compile-time via overloading, runtime via overriding.</li>
+                    <li><strong>Abstraction:</strong> exposing only essentials through abstract classes and interfaces.</li>
+                </ul>
+
+                <h3>Q6. Method overloading vs overriding?</h3>
+                <p><strong>Overloading:</strong> same method name, different parameters, same class, resolved at compile time.</p>
+                <p><strong>Overriding:</strong> a subclass redefines a parent method with the same signature, resolved at runtime.</p>
+
+                <h3>Q7. Abstract class vs interface?</h3>
+                <p>An abstract class can have state, constructors and both abstract and concrete methods, and a class extends only one.</p>
+                <p>An interface defines a contract (it can also have default/static methods), and a class can implement many.</p>
+                <p>Use an abstract class for shared state and behaviour, and an interface for capabilities.</p>
+
+                <h3>Q8. == vs equals()?</h3>
+                <p><code>==</code> compares references for objects (values for primitives). <code>equals()</code> compares logical content when overridden, as in <code>String</code>. If you override <code>equals()</code> you must override <code>hashCode()</code>.</p>
+
+                <h3>Q9. Why is String immutable in Java?</h3>
+                <p>For security, thread safety, caching in the String pool, and safe use as <code>HashMap</code> keys. Use <code>StringBuilder</code> (not thread-safe) or <code>StringBuffer</code> (thread-safe) for mutation.</p>
+
+                <h3>Q10. ArrayList vs LinkedList? HashMap vs Hashtable?</h3>
+                <p><code>ArrayList</code>: O(1) random access, O(n) middle insert. <code>LinkedList</code>: O(1) insert/delete at a known node, O(n) access.</p>
+                <p><code>HashMap</code>: not synchronized, allows one null key. <code>Hashtable</code>: synchronized, no nulls, legacy. For concurrency use <code>ConcurrentHashMap</code>.</p>
+
+                <h3>Q11. How does HashMap work internally?</h3>
+                <p>It uses an array of buckets. The key's <code>hashCode()</code> is hashed to a bucket index, and collisions form a linked list. Since Java 8, a bucket converts to a balanced tree once it reaches 8 entries, giving O(log n) worst case. The default load factor is 0.75, and the table resizes (doubles) when exceeded.</p>
+
+                <h3>Q12. Checked vs unchecked exceptions? final vs finally vs finalize?</h3>
+                <p>Checked exceptions are verified at compile time (<code>IOException</code>). Unchecked are runtime exceptions (<code>NullPointerException</code>).</p>
+                <p><code>final</code>: a constant, non-overridable method, or non-inheritable class. <code>finally</code>: a block that always runs after try/catch. <code>finalize</code>: a deprecated GC hook, so avoid it.</p>
+
+                <h3>Q13. What is the JVM, JRE and JDK? What is garbage collection?</h3>
+                <p>JVM runs bytecode, JRE = JVM + libraries, JDK = JRE + dev tools (<code>javac</code>). The garbage collector automatically reclaims memory of objects that are no longer referenced.</p>
+
+                <h3>Q14. What is multithreading? How do you create a thread?</h3>
+                <p>Running multiple threads concurrently in a process. Extend <code>Thread</code>, implement <code>Runnable</code> (preferred), or use <code>ExecutorService</code>. Use <code>synchronized</code> or locks to avoid race conditions.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 3: DATA STRUCTURES AND ALGORITHMS -->
+            <section>
+                <h2>Section 3: Data Structures and Algorithms</h2>
+                <p><em>(You highlight LeetCode, so expect live coding.)</em></p>
+
+                <h3>Q15. Reverse a string in Java.</h3>
+                <pre><code>String rev = new StringBuilder(s).reverse().toString();
+// or two pointers: swap chars at i and j while i &lt; j  -&gt; O(n) time, O(1) extra space for char[]</code></pre>
+
+                <h3>Q16. Two Sum (HashMap approach).</h3>
+                <pre><code>Map&lt;Integer,Integer&gt; map = new HashMap&lt;&gt;();
+for (int i = 0; i &lt; nums.length; i++) {
+    int need = target - nums[i];
+    if (map.containsKey(need)) return new int[]{map.get(need), i};
+    map.put(nums[i], i);
+}
+// Time O(n), space O(n).</code></pre>
+
+                <h3>Q17. Check for a palindrome / valid parentheses.</h3>
+                <p>Palindrome: two pointers from both ends. Valid parentheses: use a <code>Stack</code>, push opening brackets and pop and match on closing brackets. The string is valid if the stack is empty at the end.</p>
+
+                <h3>Q18. Detect a cycle in a linked list.</h3>
+                <p>Floyd's algorithm: a slow pointer moves 1 step and a fast pointer moves 2. If they meet there is a cycle. O(n) time, O(1) space.</p>
+
+                <h3>Q19. Binary search: explain and give complexity.</h3>
+                <p>Works on a sorted array. Compare the mid element and discard half each step. O(log n) time. Use <code>mid = low + (high - low) / 2</code> to avoid overflow.</p>
+
+                <h3>Q20. Time complexity of common sorts?</h3>
+                <p>Bubble/Insertion/Selection: O(n^2). Merge sort: O(n log n) always, O(n) space. Quick sort: O(n log n) average, O(n^2) worst. Heap sort: O(n log n).</p>
+
+                <h3>Q21. Stack vs Queue? BFS vs DFS?</h3>
+                <p>Stack is LIFO, Queue is FIFO. BFS uses a queue and explores level by level (shortest path in an unweighted graph). DFS uses a stack/recursion and goes deep first.</p>
+
+                <h3>Q22. What is dynamic programming? Example.</h3>
+                <p>Solving problems by breaking them into overlapping subproblems and storing results (memoization or tabulation). Example: Fibonacci in O(n) instead of O(2^n), plus climbing stairs and 0/1 knapsack.</p>
+
+                <h3>Q23. Find the first non-repeating character in a string.</h3>
+                <p>Count frequencies using an <code>int[26]</code> or <code>HashMap</code>, then scan the string again and return the first char with count 1. O(n).</p>
+
+                <h3>Q24. Merge two sorted arrays / find the Kth largest element.</h3>
+                <p>Merge: two pointers. Kth largest: min-heap of size k (O(n log k)) or QuickSelect (O(n) average).</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 4: JAVASCRIPT (ES6+) -->
+            <section>
+                <h2>Section 4: JavaScript (ES6+)</h2>
+
+                <h3>Q25. var vs let vs const?</h3>
+                <p><code>var</code>: function-scoped, hoisted and initialized as <code>undefined</code>. <code>let</code>/<code>const</code>: block-scoped, hoisted but in the temporal dead zone until declared. <code>const</code> can't be reassigned (an object's contents can still be mutated).</p>
+
+                <h3>Q26. What is a closure? Give a use case.</h3>
+                <p>A function that remembers variables from its outer scope even after the outer function has returned.</p>
+                <pre><code>function counter() { let c = 0; return () =&gt; ++c; }</code></pre>
+                <p><strong>Uses:</strong> data privacy, memoization, debouncing.</p>
+
+                <h3>Q27. Explain the event loop, call stack, microtasks and macrotasks.</h3>
+                <p>JS is single-threaded. The call stack runs synchronous code. Async callbacks wait in queues. The event loop pushes tasks onto the stack when it's empty. Microtasks (Promise <code>.then</code>, <code>queueMicrotask</code>) run before macrotasks (<code>setTimeout</code>, I/O).</p>
+
+                <h3>Q28. Promise vs async/await? How do you handle errors?</h3>
+                <p><code>async/await</code> is syntactic sugar over Promises that reads like synchronous code. Use <code>try/catch</code> with <code>await</code>, or <code>.catch()</code> on promises. <code>Promise.all</code> runs in parallel and fails fast. <code>Promise.allSettled</code> waits for all.</p>
+
+                <h3>Q29. == vs ===? null vs undefined?</h3>
+                <p><code>==</code> coerces types, <code>===</code> is strict (use it). <code>undefined</code> means a declared variable with no value, <code>null</code> is an intentional empty value.</p>
+
+                <h3>Q30. What is <code>this</code> in JavaScript? How do arrow functions differ?</h3>
+                <p><code>this</code> depends on how a function is called. Arrow functions don't have their own <code>this</code>; they inherit it lexically, so they are good for callbacks. They can't be used as constructors.</p>
+
+                <h3>Q31. map vs filter vs reduce vs forEach?</h3>
+                <p><code>map</code> returns a transformed array, <code>filter</code> returns a subset, <code>reduce</code> folds to a single value, <code>forEach</code> just iterates and returns <code>undefined</code>.</p>
+
+                <h3>Q32. Shallow vs deep copy? Spread operator?</h3>
+                <p>Spread <code>{...obj}</code> and <code>Object.assign</code> make shallow copies, so nested objects are still shared. Use <code>structuredClone(obj)</code> for a deep copy.</p>
+
+                <h3>Q33. What is debouncing vs throttling?</h3>
+                <p><strong>Debounce:</strong> run only after the user stops triggering for N ms (search input).</p>
+                <p><strong>Throttle:</strong> run at most once every N ms (scroll/resize).</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 5: REACT.JS -->
+            <section>
+                <h2>Section 5: React.js</h2>
+
+                <h3>Q34. What is the virtual DOM and reconciliation?</h3>
+                <p>React keeps a lightweight in-memory copy of the UI. On a state change it builds a new virtual tree, diffs it against the old one (reconciliation), and updates only the changed real DOM nodes. Keys help it identify list items.</p>
+
+                <h3>Q35. useState vs useReducer? useEffect and its dependency array?</h3>
+                <p><code>useState</code> suits simple state. <code>useReducer</code> suits complex, related state transitions. <code>useEffect</code> runs side effects after render. <code>[]</code> runs once on mount, <code>[x]</code> runs when <code>x</code> changes, and no array runs every render. Return a cleanup function for subscriptions/timers.</p>
+
+                <h3>Q36. useMemo vs useCallback vs React.memo?</h3>
+                <p><code>useMemo</code> caches a computed value, <code>useCallback</code> caches a function reference, and <code>React.memo</code> skips re-rendering a component if its props are unchanged. Use them only after measuring, since overuse adds overhead.</p>
+
+                <h3>Q37. Why do we need keys in lists?</h3>
+                <p>Stable, unique keys let React match elements between renders. Using the array index can cause bugs when items are reordered or deleted.</p>
+
+                <h3>Q38. Controlled vs uncontrolled components?</h3>
+                <p>Controlled: form value lives in React state. Uncontrolled: the DOM holds the value and you read it via a ref. React Hook Form (on your resume) uses uncontrolled inputs for fewer re-renders.</p>
+
+                <h3>Q39. You used Zustand and Redux (basic). When would you pick which?</h3>
+                <p>Zustand: minimal boilerplate and a small hook-based global store, good for small and medium apps. Redux (Toolkit): structured, predictable state with middleware and devtools, good for large teams and complex flows. For simple cases, Context or local state is enough.</p>
+
+                <h3>Q40. What does TanStack Query give you?</h3>
+                <p>It manages server state: fetching, caching, background refetching, deduplication, retries, loading/error states and pagination. This avoids hand-written <code>useEffect</code> + <code>useState</code> fetching.</p>
+
+                <h3>Q41. How did you optimize performance in React / the web?</h3>
+                <p>Code splitting with <code>React.lazy</code> and <code>Suspense</code>, memoization where measured, list virtualization for big lists, image optimization and lazy loading, Vite's fast bundling, and debouncing inputs. Check results with Lighthouse and React DevTools Profiler.</p>
+
+                <h3>Q42. Why Vite over Webpack?</h3>
+                <p>Vite uses native ES modules and esbuild in dev, giving near-instant server start and HMR. It uses Rollup for optimized production builds. Webpack bundles everything first, so it is slower in dev.</p>
+
+                <h3>Q43. How did you implement the persistent light/dark theme in your portfolio?</h3>
+                <p>[Adjust to your code] I stored the theme in <code>localStorage</code>, applied it via a class or data-attribute on the root element, and read the saved value (or the system preference through <code>prefers-color-scheme</code>) on load so there is no flash. Tailwind's dark variant handled the styling.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 6: NODE.JS AND EXPRESS -->
+            <section>
+                <h2>Section 6: Node.js and Express</h2>
+
+                <h3>Q44. What is Node.js? Why is it fast for I/O?</h3>
+                <p>A JavaScript runtime built on V8. It uses a single-threaded, non-blocking, event-driven model with libuv handling async I/O, so it handles many concurrent connections without a thread per request. It is not ideal for CPU-heavy work (use worker threads).</p>
+
+                <h3>Q45. What is middleware in Express? Give examples.</h3>
+                <p>Functions with <code>(req, res, next)</code> that run in the request pipeline: logging, body parsing (<code>express.json()</code>), CORS, authentication (verify the JWT), validation, and error handling (a 4-argument error middleware).</p>
+
+                <h3>Q46. Explain REST principles and HTTP status codes.</h3>
+                <p>Stateless, resource-based URLs, proper verbs (GET read, POST create, PUT/PATCH update, DELETE remove), and consistent JSON.</p>
+                <p><strong>Codes:</strong> 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable, 500 Server Error.</p>
+
+                <h3>Q47. PUT vs PATCH? Idempotency?</h3>
+                <p>PUT replaces the entire resource, PATCH updates part of it. An idempotent method gives the same result when called repeatedly (GET, PUT, DELETE are idempotent, POST is not).</p>
+
+                <h3>Q48. How do you handle errors in Express?</h3>
+                <p>Use try/catch (or an async wrapper) in handlers, pass errors with <code>next(err)</code>, and define a central error middleware that returns a consistent JSON shape and the right status code, without leaking stack traces in production.</p>
+
+                <h3>Q49. How do you secure a REST API?</h3>
+                <p>Hash passwords (bcrypt), JWT with short expiry plus refresh tokens, HTTPS, input validation (Zod), rate limiting, helmet for headers, restricted CORS, parameterized queries/ORM to prevent injection, and secrets in environment variables.</p>
+
+                <h3>Q50. What is CORS and why does it occur?</h3>
+                <p>A browser security rule that blocks cross-origin requests unless the server allows them via <code>Access-Control-Allow-Origin</code> headers. Fix it on the server with the <code>cors</code> middleware and a whitelist of origins.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 7: AUTHENTICATION (JWT) -->
+            <section>
+                <h2>Section 7: Authentication (JWT)</h2>
+
+                <h3>Q51. How does JWT authentication work?</h3>
+                <p>On login the server verifies the credentials and signs a token (<code>header.payload.signature</code>) containing the user id and role. The client sends it in the <code>Authorization: Bearer</code> header. Middleware verifies the signature and expiry, then attaches the user to <code>req</code>. It is stateless, so no server session is stored.</p>
+
+                <h3>Q52. Where should you store a JWT on the client?</h3>
+                <p><code>localStorage</code> is easy but exposed to XSS. An <code>httpOnly</code>, <code>secure</code>, <code>SameSite</code> cookie is safer against XSS (but needs CSRF protection). Many apps use a short-lived access token plus an <code>httpOnly</code> refresh token cookie.</p>
+
+                <h3>Q53. How did you implement role-based access in your chatbot's admin dashboard?</h3>
+                <p>[Adjust to your code] The JWT payload carries the role (user/admin). An authorize middleware checks <code>req.user.role</code> against the allowed roles for that route and returns 403 if it doesn't match. The frontend also hides admin routes, but the real enforcement is on the server.</p>
+
+                <h3>Q54. Authentication vs authorization?</h3>
+                <p>Authentication verifies who you are (login). Authorization decides what you are allowed to do (roles/permissions).</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 8: MONGODB AND MONGOOSE -->
+            <section>
+                <h2>Section 8: MongoDB and Mongoose</h2>
+
+                <h3>Q55. SQL vs NoSQL: when would you choose MongoDB?</h3>
+                <p>MongoDB suits flexible, evolving schemas and document-shaped data (ticket records, chat logs) and horizontal scaling. SQL suits strongly relational data, complex joins and strict ACID needs.</p>
+
+                <h3>Q56. What is Mongoose and why use it?</h3>
+                <p>An ODM for MongoDB that adds schemas, validation, middleware (hooks), virtuals, population and a cleaner query API.</p>
+
+                <h3>Q57. Embedding vs referencing in MongoDB?</h3>
+                <p>Embed when data is read together and is small and bounded (e.g. messages in a ticket, if limited). Reference when data is large, shared, or grows without bound, and use <code>populate()</code> to join.</p>
+
+                <h3>Q58. What are indexes in MongoDB? Why important?</h3>
+                <p>They avoid full collection scans. Single, compound, unique and text indexes exist. Index the fields used in filters and sorts, e.g. <code>status</code> and <code>createdAt</code> for tickets. Check queries with <code>explain()</code>.</p>
+
+                <h3>Q59. Explain the aggregation pipeline.</h3>
+                <p>Stages such as <code>$match</code>, <code>$group</code>, <code>$sort</code>, <code>$project</code>, <code>$lookup</code> and <code>$limit</code> process documents in sequence. Example: count unresolved tickets per category</p>
+                <pre><code>db.tickets.aggregate([
+  { $match: { status: "open" } },
+  { $group: { _id: "$category", total: { $sum: 1 } } },
+  { $sort: { total: -1 } }
+])</code></pre>
+
+                <h3>Q60. How did you manage tickets in your chatbot's MongoDB?</h3>
+                <p>[Adjust] A Ticket schema with fields such as user, query, intent, status (open/resolved), timestamps, and an admin reference. Admins filter by status, and unresolved ones drive the dashboard metrics.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 9: PRISMA, SQL AND MYSQL (BASIC) -->
+            <section>
+                <h2>Section 9: Prisma, SQL and MySQL (Basic)</h2>
+
+                <h3>Q61. What is Prisma ORM? Benefits over raw SQL?</h3>
+                <p>A type-safe ORM with a declarative schema (<code>schema.prisma</code>), auto-generated client, migrations (<code>prisma migrate</code>), relation handling and good autocomplete. It reduces boilerplate and SQL injection risk. You can still drop to <code>$queryRaw</code> when needed.</p>
+
+                <h3>Q62. How do you define a one-to-many relation in Prisma?</h3>
+                <pre><code>model User { id Int @id @default(autoincrement())
+             posts Post[] }
+model Post { id Int @id @default(autoincrement())
+             authorId Int
+             author User @relation(fields: [authorId], references: [id]) }</code></pre>
+
+                <h3>Q63. What is the N+1 problem? How do you avoid it in Prisma?</h3>
+                <p>Running one query for a list and then one extra query per item. Use <code>include</code>/<code>select</code> to load relations in a single call, or batch queries.</p>
+
+                <h3>Q64. SQL basics asked to freshers.</h3>
+                <ul>
+                    <li>2nd highest salary: <code>SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees);</code></li>
+                    <li>Count per department with a filter: <code>SELECT dept_id, COUNT(*) FROM employees GROUP BY dept_id HAVING COUNT(*) &gt; 5;</code></li>
+                    <li>Join: <code>SELECT e.name, d.dept_name FROM employees e JOIN departments d ON e.dept_id = d.dept_id;</code></li>
+                    <li>DELETE vs TRUNCATE vs DROP, primary vs foreign key, WHERE vs HAVING, INNER vs LEFT JOIN.</li>
+                </ul>
+
+                <h3>Q65. What are ACID properties and indexes in SQL?</h3>
+                <p>Atomicity (all or nothing), Consistency (valid state), Isolation (concurrent transactions don't interfere), Durability (committed data survives crashes). Indexes speed up reads but slow writes.</p>
+
+                <h3>Q66. Why SQLite in development and MySQL in production?</h3>
+                <p>SQLite is a zero-config, file-based database, great for local dev and prototypes. MySQL is a client-server database for concurrency, scale and production features. Prisma lets you switch providers by changing the datasource and running migrations.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 10: SOCKET.IO, ZOD AND TESTING -->
+            <section>
+                <h2>Section 10: Socket.io, Zod and Testing</h2>
+
+                <h3>Q67. How does Socket.io work? Where would it fit in your chatbot?</h3>
+                <p>It enables real-time, bidirectional communication using WebSockets (with fallbacks). The client and server emit and listen to events. It fits live chat messages, typing indicators, or pushing new-ticket notifications to the admin dashboard in real time. Rooms and namespaces group clients.</p>
+
+                <h3>Q68. WebSocket vs HTTP?</h3>
+                <p>HTTP is request/response and the client always initiates. WebSocket keeps a persistent full-duplex connection so the server can push data at any time.</p>
+
+                <h3>Q69. What is Zod and why use it?</h3>
+                <p>A TypeScript-first schema validation library. You define a schema (<code>z.object({ email: z.string().email(), password: z.string().min(8) })</code>) and call <code>parse</code>/<code>safeParse</code> to validate request bodies and get clear errors, so only clean data reaches your database.</p>
+
+                <h3>Q70. How do you do unit testing? (resume lists Unit Testing)</h3>
+                <p>Test small units in isolation with Jest/Vitest, using the arrange-act-assert pattern, mocking external calls (DB, APIs), and covering edge cases. React components can be tested with React Testing Library, and APIs with Supertest. [Mention what you have actually used.]</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 11: PROJECT DEEP-DIVE -->
+            <section>
+                <h2>Section 11: Project Deep-Dive (Expect These)</h2>
+
+                <h3>College Helpdesk Chatbot</h3>
+
+                <h4>Q71. Explain the architecture.</h4>
+                <p>React chat UI -&gt; Express REST API -&gt; NLP intent module -&gt; MongoDB (tickets, users, FAQs). JWT secures the routes, and an admin dashboard shows unresolved queries and performance metrics.</p>
+
+                <h4>Q72. How does the NLP intent recognition work?</h4>
+                <p>[Be specific to what you used: a library such as natural / compromise, a Dialogflow or LLM API, or keyword/TF-IDF matching.] The user message is preprocessed (lowercase, tokenize, remove stop words), matched to an intent (admissions, fees, exams), and the bot returns the mapped answer. If confidence is low, it creates a ticket for human follow-up.</p>
+
+                <h4>Q73. How did you get "~40% reduction in manual workload"? (Be ready for this)</h4>
+                <p>Be honest and specific: "I estimated it from the share of common FAQ-type queries the bot could answer automatically in testing versus queries that still needed a human. It was an estimate from sample queries, not a production measurement." Never defend a number you can't explain.</p>
+
+                <h4>Q74. What would you improve?</h4>
+                <p>Better intent accuracy with an LLM or embeddings, conversation context memory, rate limiting, caching frequent answers, automated tests, and deployment with CI/CD and monitoring.</p>
+
+                <h4>Q75. How do you handle a query the bot can't answer?</h4>
+                <p>Fall back gracefully, create a ticket, mark it unresolved, and surface it on the admin dashboard so staff can answer it and the answer can be added to the knowledge base.</p>
+
+                <h3>Personal Portfolio</h3>
+
+                <h4>Q76. How did you keep content separate from layout?</h4>
+                <p>All the projects, skills and experience live in a data file (JSON/JS array) and the components map over it. Updating the content needs no layout code changes.</p>
+
+                <h4>Q77. How does EmailJS work and how did you validate the contact form?</h4>
+                <p>EmailJS sends emails directly from the frontend through a template and service ID, so no backend is needed. Validation checks required fields and the email format before sending, with a loading state and success/error feedback. (Mention that the public key is client-side, so use rate limiting or CAPTCHA to prevent abuse.)</p>
+
+                <h4>Q78. What are Open Graph and Twitter meta tags?</h4>
+                <p>Tags in the <code>&lt;head&gt;</code> (<code>og:title</code>, <code>og:description</code>, <code>og:image</code>, <code>twitter:card</code>) that control the link preview shown when the site is shared on social platforms.</p>
+
+                <h4>Q79. How did you make the site responsive and performant?</h4>
+                <p>Mobile-first Tailwind breakpoints, flexible grid/flex layouts, optimized and lazy-loaded images, minimal animation cost (transform/opacity), and Lighthouse checks.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 12: INTERNSHIP -->
+            <section>
+                <h2>Section 12: Internship (InAmigos Foundation)</h2>
+
+                <h3>Q80. Describe your internship work.</h3>
+                <blockquote>
+                    "I built AI-powered web applications with React, Node.js and MongoDB for two months, working across the full stack. I built responsive UIs and the server-side logic, and integrated AI features to improve user interactions."
+                </blockquote>
+
+                <h3>Q81. What AI features did you integrate? How?</h3>
+                <p>[Be specific.] For example: calling an LLM/AI API from the Node backend (keeping the API key server-side), streaming responses to the React UI, handling loading, error and rate-limit states, and designing prompts for the feature.</p>
+
+                <h3>Q82. What challenge did you face and how did you solve it?</h3>
+                <p>Use the STAR format. Situation: the task. Task: your responsibility. Action: what you did (debugging, reading docs, asking your mentor). Result: the measurable outcome.</p>
+
+                <h3>Q83. How did you work in a team? (Agile/Scrum on resume)</h3>
+                <p>Daily standups, sprint tasks, Git branches with pull requests and code reviews, and tracking tasks on a board. Explain sprint, backlog and retrospective.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 13: GIT, DEVOPS AND CLOUD -->
+            <section>
+                <h2>Section 13: Git, DevOps and Cloud</h2>
+
+                <h3>Q84. Git: merge vs rebase? How do you resolve conflicts?</h3>
+                <p>Merge preserves history with a merge commit. Rebase replays commits for a linear history (don't rebase shared branches). For conflicts, open the marked files, pick the right changes, <code>git add</code>, then commit/continue.</p>
+
+                <h3>Q85. Common Git commands you use.</h3>
+                <p><code>clone</code>, <code>branch</code>, <code>checkout</code>/<code>switch</code>, <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>, <code>fetch</code>, <code>stash</code>, <code>log</code>, <code>diff</code>, <code>reset</code>, <code>revert</code>, <code>cherry-pick</code>.</p>
+
+                <h3>Q86. What is CI/CD? How did you deploy (Netlify)?</h3>
+                <p>CI automatically builds and tests every push, and CD automatically deploys it. Netlify connects to the GitHub repo and rebuilds and deploys on each push, with environment variables set in its dashboard.</p>
+
+                <h3>Q87. What did you learn in the AWS Cloud Practitioner and Cisco Cybersecurity courses?</h3>
+                <p>AWS: core services (EC2, S3, RDS, IAM, Lambda), shared responsibility model, pricing and regions. Cisco: the CIA triad, common threats (phishing, malware, SQL injection, XSS), and basic defences. Tie it to your work: input validation, hashing, least privilege.</p>
+
+                <h3>Q88. What are XSS, CSRF and SQL injection and how do you prevent them?</h3>
+                <p>XSS: injected scripts run in the victim's browser, so escape output, sanitize input and use a CSP. CSRF: forged requests using the user's session, so use SameSite cookies and CSRF tokens. SQL injection: malicious input alters queries, so use parameterized queries or an ORM like Prisma.</p>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 14: RAPID-FIRE -->
+            <section>
+                <h2>Section 14: Rapid-Fire</h2>
+                <ul>
+                    <li><strong>Stack vs heap?</strong> Stack holds method frames and primitives, heap holds objects.</li>
+                    <li><strong>Process vs thread?</strong> A process has its own memory, threads share it.</li>
+                    <li><strong>Deadlock?</strong> Threads wait forever on each other's locks.</li>
+                    <li><strong>Primary index vs secondary index?</strong> Index on the key vs on other columns.</li>
+                    <li><strong>SSR vs CSR?</strong> Server renders HTML vs the browser renders it with JS.</li>
+                    <li><strong>localStorage vs sessionStorage vs cookies?</strong> Persistent / per tab / sent with every request.</li>
+                    <li><strong>Hoisting?</strong> Declarations are moved to the top of their scope at compile time.</li>
+                    <li><strong>Event bubbling vs capturing?</strong> Events travel up from the target vs down to it.</li>
+                    <li><strong>Prop drilling?</strong> Passing props through many levels, solved with Context/Zustand.</li>
+                    <li><strong>Lazy loading?</strong> Load resources or components only when needed.</li>
+                    <li><strong>Pure function?</strong> Same input, same output, no side effects.</li>
+                    <li><strong>Singleton pattern?</strong> Only one instance of a class.</li>
+                    <li><strong>Big-O of HashMap get/put?</strong> O(1) average.</li>
+                    <li><strong>What happens when you type a URL in a browser?</strong> DNS -&gt; TCP/TLS -&gt; HTTP request -&gt; server response -&gt; parse HTML/CSS -&gt; render.</li>
+                </ul>
+            </section>
+
+            <hr />
+
+            <!-- SECTION 15: QUESTIONS YOU CAN ASK THE INTERVIEWER -->
+            <section>
+                <h2>Section 15: Questions You Can Ask the Interviewer</h2>
+                <ol>
+                    <li>What does the onboarding and training look like for freshers?</li>
+                    <li>What tech stack and engineering practices (code review, testing, CI/CD) does the team use?</li>
+                    <li>What would success look like in my first 6 months?</li>
+                    <li>How are projects and technologies assigned to new joiners?</li>
+                </ol>
+            </section>
+
+            <hr />
+
+            <!-- PREPARATION TIPS -->
+            <section>
+                <h2>Preparation Tips</h2>
+                <ul>
+                    <li>Be able to explain every line of both projects: the architecture diagram, one bug you fixed, one trade-off you made, and what you would change.</li>
+                    <li>Remove or be ready to justify any skill you can't discuss (for example "Redux (basic)", "MySQL (basic)", "Figma (basic)": the "basic" label sets expectations correctly, so keep your answers at that level and be honest).</li>
+                    <li>Practise 2 to 3 LeetCode problems daily in Java: arrays, strings, hashing, two pointers, linked lists, trees, stacks and queues, binary search, basic DP.</li>
+                    <li>Practise SQL: 2nd highest salary, joins, GROUP BY/HAVING, window functions.</li>
+                    <li>Prepare a 60-second intro, a 2-minute project pitch for each project, and 2 STAR stories (a challenge and a teamwork example).</li>
+                    <li>Keep the numbers on your resume (like ~40%) defensible: know how you measured them.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+</body>
+
+</html>
